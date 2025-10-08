@@ -1,60 +1,45 @@
-# Angular 13 Fundamentals Workshop
+# Angular 13 Fundamentals Workshop — チュートリアル
 
-![Angular 13 Fundamentals Workshop App](src/assets/screenshots/demo.png)
+まずは開発環境を素早く立ち上げるための最小限の手順を示します。詳細な背景や設計方針、運用上の注意点は `CLAUDE.md`（ナレッジベース）を参照してください。
 
-This is the sample project for the Angular 13 Fundamentals Workshop.
+[CLAUDE.md へ移動](./CLAUDE.md)
 
-This sample project includes an Angular web application generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.0.3. It also contains a mock RESTful API using `json-server`.
+## 前提条件
 
-## Prerequisites
-- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- Node.js and NPM – we recommend using [NVM (Linux/Mac)](https://github.com/creationix/nvm) or [NVM-Windows (Windows)](https://github.com/coreybutler/nvm-windows)
-- Install Angular CLI via `npm i -g @angular/cli`
+- Git
+- Node.js と npm（推奨: nvm / nvm-windows でバージョン管理）
+- Angular CLI（グローバルにインストールする場合: `npm i -g @angular/cli`）
 
-## Web: Getting Started
+## 開発サーバー（素早く開始）
 
-```
+```powershell
 git clone https://github.com/onehungrymind/angular13-fundamentals-workshop
 cd angular13-fundamentals-workshop
-npm i
+npm install
 npm start
 ```
 
-The `npm start` calls the `serve:all` command which is a convenience method that runs the `serve:api` and `serve:web` commands concurrently. You can run each command separately if you need to.
+`npm start` は `serve:all` を呼び出し、API（json-server）と Web を同時に起動します。Windows 環境で問題がある場合は、別々のターミナルで以下を実行してください:
 
-```
-"start": "npm run serve:all",
-"serve:web": "ng serve --port 4300 --open",
-"serve:api": "json-server server/db.json",
-"serve:all": "concurrently \"npm run serve:api\" \"npm run serve:web\"",
+```powershell
+npm run serve:api
+npm run serve:web
 ```
 
-The web application will open to [http://localhost:4200](http://localhost:4200) in your browser.
+Web アプリはブラウザで http://localhost:4300 （または設定されたポート）で開きます。API は http://localhost:3000/ で確認できます。
 
-You can see the API by navigating to [http://localhost:3000/](http://localhost:3000/) in your browser.
+## よく使うコマンド
 
-> Note: the above terminal commands are for Mac. Remember to substitute the appropriate commands for your OS.
+- 単体テスト: `ng test`
+- ビルド（本番）: `ng build --configuration production`
+- コンポーネント生成: `ng g c <name>`
+- サービス生成: `ng g s shared/services/<name>`
 
-## Development server
+## トラブルシュート（簡易）
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+- ポート衝突: `ng serve --port <port>` を使ってポートを変更
+- 依存関係の問題: `npm ci` を試す
 
-## Code scaffolding
+---
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+詳細な手順集（ハウツー）や設計上の説明は `./.claude/` 配下のファイルを参照してください。
